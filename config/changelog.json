@@ -1,0 +1,51 @@
+[
+  {
+    "version": "1.0.0",
+    "date": "Agosto 2026",
+    "title": "Lanzamiento Inicial de Stakio (Stacksmith Forge)",
+    "highlights": [
+      {
+        "type": "new",
+        "tag": "✨ Nuevo",
+        "title": "Welcome Hub & Launcher de Proyectos",
+        "description": "Pantalla inicial guiada con configuración de Nombre, Ubicación física en disco con explorador de carpetas y carga de Presets en 1 clic (PERN, Next.js Fullstack, Fastify API)."
+      },
+      {
+        "type": "new",
+        "tag": "✨ Nuevo",
+        "title": "Filtros por Categoría en Explorador npm",
+        "description": "Filtrado instantáneo de paquetes para Gráficos & Charts, Tablas & DataGrids, UI & Animación, Auth & Seguridad, API & Estado, Bases de Datos & ORM y Utilidades."
+      },
+      {
+        "type": "new",
+        "tag": "✨ Nuevo",
+        "title": "Compositor de Arquitectura Full-Stack Modular",
+        "description": "Soporte de scaffolding para React Vite, Next.js App Router, Express TS, Fastify TS, PostgreSQL con Prisma y Drizzle ORM."
+      },
+      {
+        "type": "improvement",
+        "tag": "⚡ Mejoras",
+        "title": "Carga Inmediata y Búsqueda en Tiempo Real",
+        "description": "Carga inicial de paquetes populares recomendados para evitar vistas vacías, combinada con búsqueda en vivo hacia el registro oficial de npmjs.org con debouncing de 450ms."
+      },
+      {
+        "type": "improvement",
+        "tag": "⚡ Mejoras",
+        "title": "Sincronización Bidireccional de Estado",
+        "description": "Los datos de proyecto introducidos en el launcher se reflejan de inmediato en el Modo Arquitecto, en la barra superior (Topbar) y en la generación de manifiestos."
+      },
+      {
+        "type": "fix",
+        "tag": "🐛 Correcciones",
+        "title": "Corrección de renderizado de fuentes y constantes",
+        "description": "Estandarización de escalas tipográficas seguras para CustomTkinter y resolución de rutas de importación de APIs de npm y GitHub."
+      },
+      {
+        "type": "security",
+        "tag": "🔒 Seguridad",
+        "title": "Arquitectura 100% Local-First",
+        "description": "Generación física de archivos en tu máquina, scripts .env.example sin exponer secretos y sincronización segura con GitHub REST API vía PAT."
+      }
+    ]
+  }
+]

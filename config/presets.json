@@ -1,0 +1,74 @@
+[
+  {
+    "id": "modern_pern_ts",
+    "name": "PERN Moderno (React + Express + PostgreSQL + Prisma)",
+    "description": "Stack completo TypeScript de alto rendimiento con React Vite, Express API y Prisma ORM sobre PostgreSQL.",
+    "frontend": "react_vite_ts",
+    "backend": "node_express_ts",
+    "database": "postgres_prisma",
+    "extra_dependencies": [
+      { "name": "zod", "version": "^3.23.8", "is_dev": false },
+      { "name": "axios", "version": "^1.7.2", "is_dev": false },
+      { "name": "lucide-react", "version": "^0.418.0", "is_dev": false },
+      { "name": "jsonwebtoken", "version": "^9.0.2", "is_dev": false },
+      { "name": "bcryptjs", "version": "^2.4.3", "is_dev": false }
+    ],
+    "extra_dev_dependencies": [
+      { "name": "tailwindcss", "version": "^3.4.7", "is_dev": true },
+      { "name": "postcss", "version": "^8.4.40", "is_dev": true },
+      { "name": "autoprefixer", "version": "^10.4.19", "is_dev": true },
+      { "name": "@types/jsonwebtoken", "version": "^9.0.6", "is_dev": true },
+      { "name": "@types/bcryptjs", "version": "^2.4.6", "is_dev": true }
+    ]
+  },
+  {
+    "id": "fullstack_nextjs_prisma",
+    "name": "Next.js Full-Stack (App Router + Prisma + Tailwind)",
+    "description": "Aplicación React moderna todo en uno con Server Components, base de datos PostgreSQL y estilos Tailwind.",
+    "frontend": "nextjs_app_ts",
+    "backend": "none",
+    "database": "postgres_prisma",
+    "extra_dependencies": [
+      { "name": "zod", "version": "^3.23.8", "is_dev": false },
+      { "name": "lucide-react", "version": "^0.418.0", "is_dev": false },
+      { "name": "clsx", "version": "^2.1.1", "is_dev": false },
+      { "name": "tailwind-merge", "version": "^2.4.0", "is_dev": false }
+    ],
+    "extra_dev_dependencies": [
+      { "name": "tailwindcss", "version": "^3.4.7", "is_dev": true },
+      { "name": "postcss", "version": "^8.4.40", "is_dev": true },
+      { "name": "autoprefixer", "version": "^10.4.19", "is_dev": true }
+    ]
+  },
+  {
+    "id": "fastify_microservice_drizzle",
+    "name": "Fastify Microservice API (Fastify + Drizzle ORM + Zod)",
+    "description": "Backend API ultra-veloz enfocado en microservicios y bajo consumo con validación Zod y Drizzle ORM.",
+    "frontend": "none",
+    "backend": "node_fastify_ts",
+    "database": "postgres_drizzle",
+    "extra_dependencies": [
+      { "name": "zod", "version": "^3.23.8", "is_dev": false },
+      { "name": "fastify-type-provider-zod", "version": "^2.0.0", "is_dev": false },
+      { "name": "pino-pretty", "version": "^11.2.2", "is_dev": false }
+    ],
+    "extra_dev_dependencies": []
+  },
+  {
+    "id": "mern_mongoose_ts",
+    "name": "MERN Stack (React Vite + Express + MongoDB Mongoose)",
+    "description": "Stack clásico basado en documentos MongoDB, Express backend en TypeScript y React frontend.",
+    "frontend": "react_vite_ts",
+    "backend": "node_express_ts",
+    "database": "mongodb_mongoose",
+    "extra_dependencies": [
+      { "name": "axios", "version": "^1.7.2", "is_dev": false },
+      { "name": "jsonwebtoken", "version": "^9.0.2", "is_dev": false },
+      { "name": "bcryptjs", "version": "^2.4.3", "is_dev": false }
+    ],
+    "extra_dev_dependencies": [
+      { "name": "@types/jsonwebtoken", "version": "^9.0.6", "is_dev": true },
+      { "name": "@types/bcryptjs", "version": "^2.4.6", "is_dev": true }
+    ]
+  }
+]

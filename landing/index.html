@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stakio — Compositor y Automatizador de Stacks Full-Stack</title>
+  <meta name="description" content="Ahorra horas de configuración manual. Compón tu arquitectura full-stack (React, Express, Prisma, Postgres), inspecciona paquetes npm y genera proyectos limpios y tipados en 30 segundos." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            forge: {
+              bg: '#0B0F19',
+              sidebar: '#0F172A',
+              card: '#111827',
+              elevated: '#16243A',
+              border: '#1E293B',
+              borderStrong: '#334155',
+              primary: '#0070F3',
+              primaryHover: '#3AA0FF',
+              cyan: '#00D9FF',
+              cyanSoft: '#123E52',
+              emerald: '#10B981',
+              emeraldHover: '#34D399',
+              amber: '#F59E0B',
+              gold: '#EAB308',
+              graphite: '#64748B',
+              code: '#D9E5F2'
+            }
+          },
+          boxShadow: {
+            'glow-blue': '0 0 30px rgba(0, 112, 243, 0.30)',
+            'glow-cyan': '0 0 30px rgba(0, 217, 255, 0.25)',
+            'glow-emerald': '0 0 30px rgba(16, 185, 129, 0.25)',
+            'glow-amber': '0 0 35px rgba(245, 158, 11, 0.30)',
+            'card': '0 15px 35px -5px rgba(0, 0, 0, 0.55)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F1F5F9;
+    }
+    
+    /* Background Grid Pattern */
+    .bg-grid-pattern {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased overflow-x-hidden selection:bg-forge-primary selection:text-white">
+
+  <!-- ==========================================
+       1. HEADER / NAVBAR
+       ========================================== -->
+  <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-forge-bg/85 border-b border-forge-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-forge-card border border-forge-border flex items-center justify-center group-hover:border-forge-cyan transition-colors shadow-glow-cyan">
+          <img src="../Logo/Logo.png" alt="Stakio Logo" class="w-6 h-6 object-contain" onerror="this.src='https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/layers.svg'"/>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-lg tracking-tight text-white flex items-center gap-1.5">
+            Stakio <span class="text-[11px] px-1.5 py-0.5 rounded bg-forge-elevated text-forge-cyan border border-forge-cyan/30 font-mono">v1.0</span>
+          </span>
+          <span class="text-[10px] text-forge-graphite tracking-wide font-mono uppercase">Software Architecture Forge</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#como-funciona" class="hover:text-forge-cyan transition-colors">Cómo Funciona</a>
+        <a href="#comparativa" class="hover:text-forge-cyan transition-colors">Antes vs Stakio</a>
+        <a href="#playground" class="hover:text-forge-cyan transition-colors">Playground</a>
+        <a href="#seguridad" class="hover:text-forge-cyan transition-colors">Seguridad</a>
+        <a href="#faq" class="hover:text-forge-cyan transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <!-- GitHub Stars Badge (Social Proof & Authority Bias) -->
+        <a href="https://github.com/stakio-app" target="_blank" rel="noopener noreferrer" 
+           class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-forge-card border border-forge-border hover:border-slate-500 text-xs font-mono text-slate-300 transition-all hover:bg-forge-elevated">
+          <i data-lucide="github" class="w-4 h-4 text-white"></i>
+          <span>GitHub</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-forge-emerald"></span>
+          <span class="text-slate-400">★ 1.4k</span>
+        </a>
+
+        <!-- Zero-Price Badge -->
+        <span class="hidden lg:inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forge-elevated border border-forge-border text-[11px] font-mono text-forge-emerald">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 100% Free & MIT
+        </span>
+
+        <!-- Primary CTA Header (Fogg Prompt) -->
+        <a href="#download" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forge-primary hover:bg-forge-primaryHover text-white text-xs font-semibold shadow-glow-blue transition-all">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Descargar Gratis</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. HERO SECTION (Jobs To Be Done + Loss Aversion + Activation Energy)
+       ========================================== -->
+  <section class="relative pt-20 pb-24 overflow-hidden bg-grid-pattern">
+    <!-- Ambient Glow Drops -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-forge-primary/15 blur-[130px] rounded-full pointer-events-none"></div>
+    <div class="absolute top-1/3 left-1/3 w-[320px] h-[280px] bg-forge-cyan/10 blur-[110px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <!-- Top Hook Badge (Zero-Price + Reciprocity) -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forge-card border border-forge-border text-xs font-medium text-slate-300 mb-8 shadow-card hover:border-forge-cyan/40 transition-colors">
+        <span class="flex h-2 w-2 relative">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-forge-cyan opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-forge-cyan"></span>
+        </span>
+        <span class="text-forge-cyan font-semibold">Open Source</span>
+        <span class="text-slate-600">·</span>
+        <span>Cero Registro</span>
+        <span class="text-slate-600">·</span>
+        <span class="text-forge-emerald font-semibold">100% Local-first</span>
+      </div>
+
+      <!-- Main Headline (Loss Aversion + JTBD Outcome) -->
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+        Deja de perder 3 horas configurando <br class="hidden sm:inline" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-cyan via-forge-primary to-forge-emerald">
+          tsconfig, CORS y bases de datos.
+        </span>
+      </h1>
+
+      <!-- Subtitle (Clear value prop & contrast) -->
+      <p class="max-w-3xl mx-auto text-lg sm:text-xl text-slate-400 font-normal leading-relaxed mb-10">
+        <strong class="text-slate-200 font-semibold">Stakio</strong> compone tu Frontend, Backend API, Base de Datos y librerías de npm en un solo flujo visual. Genera proyectos limpios con TypeScript estricto en tu propia máquina y publícalos en GitHub en 30 segundos.
+      </p>
+
+      <!-- Primary CTAs (Low Activation Energy & Smart Defaults) -->
+      <div id="download" class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+        
+        <!-- Smart OS Download Button with Dropdown -->
+        <div class="relative inline-flex rounded-xl shadow-glow-blue" id="downloadContainer">
+          <a id="mainDownloadBtn" href="https://github.com/stakio-app" 
+             class="inline-flex items-center gap-3 px-6 py-4 rounded-l-xl bg-gradient-to-r from-forge-primary to-blue-600 hover:from-forge-primaryHover hover:to-blue-500 text-white font-semibold text-base transition-all">
+            <i data-lucide="download" class="w-5 h-5"></i>
+            <span id="osDownloadText">Descargar Stakio para Windows (.exe)</span>
+          </a>
+          <button id="osDropdownToggle" class="px-3.5 py-4 rounded-r-xl bg-blue-700 hover:bg-blue-600 text-white border-l border-blue-500/30 transition-all flex items-center justify-center" title="Seleccionar sistema operativo">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="osDropdownMenu" class="hidden absolute top-full left-0 mt-2 w-72 bg-forge-card border border-forge-borderStrong rounded-xl shadow-card overflow-hidden z-30 text-left py-2">
+            <div class="px-3 py-1 text-[11px] font-mono text-forge-graphite uppercase">Selecciona tu plataforma:</div>
+            <a href="https://github.com/stakio-app" class="flex items-center gap-3 px-4 py-2.5 hover:bg-forge-elevated text-xs font-medium text-white transition-colors">
+              <i data-lucide="monitor" class="w-4 h-4 text-forge-cyan"></i>
+              <div>
+                <div class="font-semibold">Windows</div>
+                <div class="text-[10px] text-slate-400 font-mono">Instalador nativo (.exe / x64)</div>
+              </div>
+            </a>
+            <a href="https://github.com/stakio-app" class="flex items-center gap-3 px-4 py-2.5 hover:bg-forge-elevated text-xs font-medium text-white transition-colors">
+              <i data-lucide="apple" class="w-4 h-4 text-slate-200"></i>
+              <div>
+                <div class="font-semibold">macOS</div>
+                <div class="text-[10px] text-slate-400 font-mono">Apple Silicon & Intel (.dmg)</div>
+              </div>
+            </a>
+            <a href="https://github.com/stakio-app" class="flex items-center gap-3 px-4 py-2.5 hover:bg-forge-elevated text-xs font-medium text-white transition-colors">
+              <i data-lucide="terminal" class="w-4 h-4 text-forge-emerald"></i>
+              <div>
+                <div class="font-semibold">Linux</div>
+                <div class="text-[10px] text-slate-400 font-mono">Universal AppImage (.AppImage / .deb)</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Secondary GitHub Button -->
+        <a href="https://github.com/stakio-app" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-forge-card hover:bg-forge-elevated border border-forge-border hover:border-slate-400 text-white font-medium text-base transition-all">
+          <i data-lucide="github" class="w-5 h-5"></i>
+          <span>Explorar en GitHub</span>
+        </a>
+      </div>
+
+      <!-- Proof & Value Metrics Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-6 text-left">
+        <div class="p-3 rounded-lg bg-forge-card/60 border border-forge-border/60 flex items-center gap-3">
+          <i data-lucide="clock" class="w-5 h-5 text-forge-cyan shrink-0"></i>
+          <div>
+            <div class="text-xs font-bold text-white">&lt; 30 Segundos</div>
+            <div class="text-[10px] text-slate-400">De la idea al código</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-forge-card/60 border border-forge-border/60 flex items-center gap-3">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-forge-emerald shrink-0"></i>
+          <div>
+            <div class="text-xs font-bold text-white">0 Conflictos</div>
+            <div class="text-[10px] text-slate-400">SemVer validado en vivo</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-forge-card/60 border border-forge-border/60 flex items-center gap-3">
+          <i data-lucide="cpu" class="w-5 h-5 text-forge-amber shrink-0"></i>
+          <div>
+            <div class="text-xs font-bold text-white">100% Nativo</div>
+            <div class="text-[10px] text-slate-400">Sin servidores intermedios</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-forge-card/60 border border-forge-border/60 flex items-center gap-3">
+          <i data-lucide="code-2" class="w-5 h-5 text-forge-primary shrink-0"></i>
+          <div>
+            <div class="text-xs font-bold text-white">TypeScript Puro</div>
+            <div class="text-[10px] text-slate-400">Arquitectura modular</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap Badge -->
+      <div class="mt-8 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forge-elevated/80 border border-forge-cyan/20 text-xs font-mono text-forge-cyan">
+        <i data-lucide="zap" class="w-3.5 h-3.5 text-forge-amber animate-pulse"></i>
+        <span>⚡ Extensión para VS Code — Próximamente (En desarrollo público)</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. COMPARATIVA ANTES VS STAKIO (Contrast Effect & Loss Aversion)
+       ========================================== -->
+  <section id="comparativa" class="py-20 border-t border-forge-border bg-forge-card/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-mono text-forge-cyan uppercase tracking-widest">El Contraste</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">La pesadilla del setup manual vs Stakio</h2>
+        <p class="text-slate-400 text-base mt-2">Cada hora que pasas configurando scripts de compilación es una hora que no dedicas a crear tu producto.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- The Pain (Before / Manual) -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-red-950/10 border border-red-900/40 relative">
+          <div class="flex items-center justify-between mb-6">
+            <span class="px-3 py-1 rounded-md bg-red-900/30 text-red-400 text-xs font-mono font-bold uppercase">❌ Forma Tradicional</span>
+            <span class="text-xs font-mono text-red-400">~2 a 3 Horas</span>
+          </div>
+          <ul class="space-y-4 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <span class="text-red-400 font-bold shrink-0">✕</span>
+              <span>Ejecutar múltiples generadores CLI inconexos (<code class="font-mono text-xs text-red-300">create-vite</code>, <code class="font-mono text-xs text-red-300">express-generator</code>).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-400 font-bold shrink-0">✕</span>
+              <span>Luchar con versiones incompatibles de TypeScript, NodeNext y tsconfig.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-400 font-bold shrink-0">✕</span>
+              <span>Configurar manualmente CORS, variables de entorno y conexión con base de datos.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-400 font-bold shrink-0">✕</span>
+              <span>Escribir manualmente el README, scripts de arranque paralelo y configurar Git.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- The Solution (Stakio Forge) -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-emerald-950/15 border border-emerald-800/40 relative shadow-glow-emerald">
+          <div class="flex items-center justify-between mb-6">
+            <span class="px-3 py-1 rounded-md bg-emerald-900/30 text-forge-emerald text-xs font-mono font-bold uppercase">⚡ Con Stakio</span>
+            <span class="text-xs font-mono text-forge-emerald font-bold">&lt; 30 Segundos</span>
+          </div>
+          <ul class="space-y-4 text-sm text-slate-200">
+            <li class="flex items-start gap-3">
+              <span class="text-forge-emerald font-bold shrink-0">✓</span>
+              <span><strong>Un solo lienzo unificado:</strong> Frontend, Backend, ORM y npm conectados en un flujo.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-forge-emerald font-bold shrink-0">✓</span>
+              <span><strong>TypeScript estricto garantizado:</strong> Sin errores de módulos ES/CommonJS.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-forge-emerald font-bold shrink-0">✓</span>
+              <span><strong>Cero fricción:</strong> Schemas de Prisma/Drizzle, .env.example y server listo para <code class="font-mono text-xs text-forge-emerald">npm run dev</code>.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-forge-emerald font-bold shrink-0">✓</span>
+              <span><strong>Subida directa a GitHub:</strong> Commit inicial creado y push al repositorio remoto en 1 clic.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. DEMO VISUAL / PLAYGROUND (IKEA Effect & Endowment Effect)
+       ========================================== -->
+  <section id="playground" class="py-20 border-t border-forge-border bg-forge-card/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono text-forge-cyan uppercase tracking-widest">Simulador Interactivo (IKEA Effect)</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Arma tu stack ahora mismo</h2>
+        <p class="text-sm text-slate-400 mt-2">Haz clic para personalizar tu arquitectura y observa cómo se ensambla el <code class="font-mono text-forge-cyan">package.json</code> en tiempo real.</p>
+      </div>
+
+      <!-- Interactive Mockup Window -->
+      <div class="rounded-2xl border border-forge-border bg-forge-bg shadow-card overflow-hidden">
+        
+        <!-- Titlebar -->
+        <div class="bg-forge-card px-4 py-3 border-b border-forge-border flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+            <span class="ml-3 text-xs font-mono text-slate-400">stakio-composer // forge-workbench-preview</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-forge-emerald/20 text-forge-emerald border border-forge-emerald/40">● Ready to Build</span>
+          </div>
+        </div>
+
+        <!-- Grid Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+          
+          <!-- Left Column: Interactive Layer Selectors -->
+          <div class="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-forge-border space-y-4">
+            
+            <!-- Layer 1: Frontend -->
+            <div class="p-3.5 rounded-xl bg-forge-card border border-forge-primary/40 hover:border-forge-primary transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-forge-primary"></span>
+                  <span class="text-xs font-mono font-bold text-forge-primary uppercase">Capa 1: Frontend</span>
+                </div>
+                <span class="text-[10px] font-mono text-forge-emerald bg-forge-emerald/10 px-2 py-0.5 rounded">Configured</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setFrontend('react')" id="btn-fe-react" class="px-3 py-2 rounded-lg bg-forge-elevated border border-forge-cyan text-xs font-medium text-white flex items-center gap-1.5 transition-all">
+                  <span>⚛️ React + Vite</span>
+                </button>
+                <button onclick="setFrontend('next')" id="btn-fe-next" class="px-3 py-2 rounded-lg bg-forge-card border border-forge-border text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 transition-all">
+                  <span>▲ Next.js App</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Layer 2: Backend -->
+            <div class="p-3.5 rounded-xl bg-forge-card border border-forge-emerald/40 hover:border-forge-emerald transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-forge-emerald"></span>
+                  <span class="text-xs font-mono font-bold text-forge-emerald uppercase">Capa 2: Backend API</span>
+                </div>
+                <span class="text-[10px] font-mono text-forge-emerald bg-forge-emerald/10 px-2 py-0.5 rounded">Configured</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setBackend('express')" id="btn-be-express" class="px-3 py-2 rounded-lg bg-forge-elevated border border-forge-emerald text-xs font-medium text-white flex items-center gap-1.5 transition-all">
+                  <span>⚡ Express (TS)</span>
+                </button>
+                <button onclick="setBackend('fastify')" id="btn-be-fastify" class="px-3 py-2 rounded-lg bg-forge-card border border-forge-border text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 transition-all">
+                  <span>🚀 Fastify (TS)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Layer 3: Database & ORM -->
+            <div class="p-3.5 rounded-xl bg-forge-card border border-forge-amber/40 hover:border-forge-amber transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-forge-amber"></span>
+                  <span class="text-xs font-mono font-bold text-forge-amber uppercase">Capa 3: Database & ORM</span>
+                </div>
+                <span class="text-[10px] font-mono text-forge-emerald bg-forge-emerald/10 px-2 py-0.5 rounded">Configured</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setDb('prisma')" id="btn-db-prisma" class="px-3 py-2 rounded-lg bg-forge-elevated border border-forge-amber text-xs font-medium text-white flex items-center gap-1.5 transition-all">
+                  <span>🐘 Postgres + Prisma</span>
+                </button>
+                <button onclick="setDb('drizzle')" id="btn-db-drizzle" class="px-3 py-2 rounded-lg bg-forge-card border border-forge-border text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 transition-all">
+                  <span>💧 Postgres + Drizzle</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Extra Packages Toggle Chips -->
+            <div class="pt-2">
+              <span class="text-xs font-mono text-slate-400 block mb-2">Paquetes de npm Registry:</span>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="togglePkg('zod')" id="chip-zod" class="px-2.5 py-1 rounded-md text-xs font-mono bg-blue-950/80 border border-blue-600 text-cyan-300">
+                  + zod
+                </button>
+                <button onclick="togglePkg('axios')" id="chip-axios" class="px-2.5 py-1 rounded-md text-xs font-mono bg-blue-950/80 border border-blue-600 text-cyan-300">
+                  + axios
+                </button>
+                <button onclick="togglePkg('tailwind')" id="chip-tailwind" class="px-2.5 py-1 rounded-md text-xs font-mono bg-blue-950/80 border border-blue-600 text-cyan-300">
+                  + tailwindcss (dev)
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Live Code / Manifest Preview -->
+          <div class="lg:col-span-7 bg-[#070D17] p-6 flex flex-col justify-between font-mono text-xs">
+            
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-forge-border/60">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="file-code" class="w-4 h-4 text-forge-cyan"></i>
+                  <span class="text-slate-300">package.json (Ensamblado en vivo)</span>
+                </div>
+                <span class="text-[11px] text-forge-emerald">✓ Válido SemVer</span>
+              </div>
+
+              <!-- Live JSON Code Box -->
+              <pre class="text-slate-300 leading-relaxed overflow-x-auto whitespace-pre selection:bg-cyan-900" id="jsonPreview">
+{
+  <span class="text-purple-400">"name"</span>: <span class="text-emerald-400">"mi-fullstack-app"</span>,
+  <span class="text-purple-400">"version"</span>: <span class="text-emerald-400">"0.1.0"</span>,
+  <span class="text-purple-400">"private"</span>: <span class="text-amber-400">true</span>,
+  <span class="text-purple-400">"scripts"</span>: {
+    <span class="text-purple-400">"dev"</span>: <span class="text-emerald-400">"ts-node-dev src/server.ts"</span>,
+    <span class="text-purple-400">"build"</span>: <span class="text-emerald-400">"tsc"</span>
+  },
+  <span class="text-purple-400">"dependencies"</span>: {
+    <span class="text-purple-400">"react"</span>: <span class="text-emerald-400">"^18.3.1"</span>,
+    <span class="text-purple-400">"express"</span>: <span class="text-emerald-400">"^4.19.2"</span>,
+    <span class="text-purple-400">"@prisma/client"</span>: <span class="text-emerald-400">"^5.17.0"</span>,
+    <span class="text-purple-400">"zod"</span>: <span class="text-emerald-400">"^3.23.8"</span>,
+    <span class="text-purple-400">"axios"</span>: <span class="text-emerald-400">"^1.7.2"</span>
+  }
+}</pre>
+            </div>
+
+            <!-- Simulated Terminal Output -->
+            <div class="mt-4 pt-3 border-t border-forge-border/60 text-[11px] text-slate-400 flex items-center justify-between">
+              <div>
+                <span class="text-forge-emerald font-bold">➜</span>
+                <span class="text-slate-300">$ stakio forge --local</span>
+              </div>
+              <a href="#download" class="text-forge-cyan hover:underline font-bold flex items-center gap-1">
+                Descargar Stakio para forjar este stack ➔
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. CASOS DE USO & PÚBLICO (Unity Principle)
+       ========================================== -->
+  <section class="py-20 border-t border-forge-border bg-forge-bg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-mono text-forge-primary uppercase tracking-widest">Diseñado para Creadores</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Hecho para desarrolladores que valoran su tiempo</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="p-6 rounded-2xl bg-forge-card border border-forge-border hover:border-forge-cyan transition-colors">
+          <div class="text-2xl mb-3">🚀</div>
+          <h4 class="text-base font-bold text-white mb-2">Startups & MVPs</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Valida ideas de negocio en días. Ten tu API y frontend listos para programar la lógica core sin perder un fin de semana en setup.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-forge-card border border-forge-border hover:border-forge-emerald transition-colors">
+          <div class="text-2xl mb-3">⏱️</div>
+          <h4 class="text-base font-bold text-white mb-2">Hackathons</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">El tiempo corre. Crea la arquitectura con base de datos tipada y autenticación en 60 segundos y gana ventaja competitiva.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-forge-card border border-forge-border hover:border-forge-amber transition-colors">
+          <div class="text-2xl mb-3">💼</div>
+          <h4 class="text-base font-bold text-white mb-2">Freelancers</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Estandariza tus entregas con arquitecturas TypeScript de nivel enterprise que cualquier cliente o equipo pueda mantener.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-forge-card border border-forge-border hover:border-forge-primary transition-colors">
+          <div class="text-2xl mb-3">🎓</div>
+          <h4 class="text-base font-bold text-white mb-2">Desarrolladores & Equipos</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Adopta las mejores prácticas del ecosistema moderno sin tropezar con errores crípticos de configuración de bundlers.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. CÓMO FUNCIONA (Goal Gradient Effect)
+       ========================================== -->
+  <section id="como-funciona" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-forge-border">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-xs font-mono text-forge-cyan uppercase tracking-widest">Paso a Paso</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">La Forja de Arquitectura</h2>
+      <p class="text-slate-400 text-base mt-3">Un flujo transparente en 4 etapas sin cajas negras ni magia oculta.</p>
+    </div>
+
+    <!-- 4 Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Step 1 -->
+      <div class="p-6 rounded-2xl bg-forge-card border border-forge-border hover:border-forge-primary transition-all group hover:shadow-glow-blue relative">
+        <div class="w-10 h-10 rounded-xl bg-forge-primary/10 border border-forge-primary/30 flex items-center justify-center text-forge-cyan mb-4 font-mono font-bold text-sm">
+          01
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-forge-cyan transition-colors">1. Componer</h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Elige Frontend (React, Next.js, Vue), Backend (Express, Fastify, NestJS) y ORM (Prisma, Drizzle, Mongoose) con soporte TypeScript estricto.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="p-6 rounded-2xl bg-forge-card border border-forge-border hover:border-forge-cyan transition-all group hover:shadow-glow-cyan relative">
+        <div class="w-10 h-10 rounded-xl bg-forge-cyan/10 border border-forge-cyan/30 flex items-center justify-center text-forge-cyan mb-4 font-mono font-bold text-sm">
+          02
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-forge-cyan transition-colors">2. Inspeccionar</h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Busca paquetes directamente en la API oficial de npm. Revisa versiones, salud (<span class="text-forge-emerald font-mono">Healthy</span>), licencias y clasifica entre prod y dev.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="p-6 rounded-2xl bg-forge-card border border-forge-border hover:border-forge-emerald transition-all group hover:shadow-glow-emerald relative">
+        <div class="w-10 h-10 rounded-xl bg-forge-emerald/10 border border-forge-emerald/30 flex items-center justify-center text-forge-emerald mb-4 font-mono font-bold text-sm">
+          03
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-forge-emerald transition-colors">3. Generar</h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Escribe carpetas, <code class="text-forge-code">package.json</code>, <code class="text-forge-code">.env.example</code> y ejecuta <code class="text-forge-cyan font-mono">npm install</code> en segundo plano sin congelar la pantalla.
+        </p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="p-6 rounded-2xl bg-forge-card border border-forge-border hover:border-forge-amber transition-all group hover:shadow-glow-amber relative">
+        <div class="w-10 h-10 rounded-xl bg-forge-amber/10 border border-forge-amber/30 flex items-center justify-center text-forge-amber mb-4 font-mono font-bold text-sm">
+          04
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-forge-amber transition-colors">4. Publicar</h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Exporta tu stack como ZIP para compartir o crea el repositorio remoto público/privado en GitHub con su commit inicial en un clic.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================================
+       7. SEGURIDAD & REQUISITOS (Risk Reduction & Transparency)
+       ========================================== -->
+  <section id="seguridad" class="py-20 bg-forge-card/50 border-t border-forge-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-mono text-forge-emerald uppercase tracking-widest">Confianza & Criterio Técnico</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Seguridad y Transparencia Absoluta</h2>
+        <p class="text-slate-400 text-base mt-3">Sin telemetría oculta, sin modelos de IA que alucinen dependencias rotas.</p>
+      </div>
+
+      <!-- Trust Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        
+        <div class="p-6 rounded-2xl bg-forge-bg border border-forge-border">
+          <div class="w-10 h-10 rounded-lg bg-forge-cyan/10 border border-forge-cyan/30 flex items-center justify-center text-forge-cyan mb-4">
+            <i data-lucide="hard-drive" class="w-5 h-5"></i>
+          </div>
+          <h4 class="text-base font-bold text-white mb-1">100% Local-First</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Tus archivos se generan directamente en tu disco duro. Ningún código se envía a la nube.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-forge-bg border border-forge-border">
+          <div class="w-10 h-10 rounded-lg bg-forge-emerald/10 border border-forge-emerald/30 flex items-center justify-center text-forge-emerald mb-4">
+            <i data-lucide="key" class="w-5 h-5"></i>
+          </div>
+          <h4 class="text-base font-bold text-white mb-1">Cero Secretos Expuestos</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Generación de <code class="font-mono text-forge-emerald">.env.example</code> limpia. Tus tokens no se almacenan externamente.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-forge-bg border border-forge-border">
+          <div class="w-10 h-10 rounded-lg bg-forge-amber/10 border border-forge-amber/30 flex items-center justify-center text-forge-amber mb-4">
+            <i data-lucide="shield" class="w-5 h-5"></i>
+          </div>
+          <h4 class="text-base font-bold text-white mb-1">Permisos Mínimos</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">La integración con GitHub solo solicita el scope mínimo indispensable para crear y publicar el repositorio solicitado.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-forge-bg border border-forge-border">
+          <div class="w-10 h-10 rounded-lg bg-forge-primary/10 border border-forge-primary/30 flex items-center justify-center text-forge-primary mb-4">
+            <i data-lucide="binary" class="w-5 h-5"></i>
+          </div>
+          <h4 class="text-base font-bold text-white mb-1">Checksums SHA-256</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Cada ejecutable y binario público cuenta con firmas criptográficas verificables en los releases de GitHub.</p>
+        </div>
+
+      </div>
+
+      <!-- Requirements Table -->
+      <div class="max-w-4xl mx-auto rounded-2xl bg-forge-bg border border-forge-border overflow-hidden">
+        <div class="px-6 py-4 bg-forge-elevated border-b border-forge-border flex items-center justify-between">
+          <h4 class="font-bold text-sm text-white flex items-center gap-2">
+            <i data-lucide="cpu" class="w-4 h-4 text-forge-cyan"></i> Requisitos del Sistema
+          </h4>
+          <span class="text-xs font-mono text-slate-400">Multiplataforma Nativo</span>
+        </div>
+        <div class="divide-y divide-forge-border text-xs sm:text-sm font-mono">
+          <div class="grid grid-cols-3 px-6 py-3.5 bg-forge-card/40 text-slate-400 font-bold">
+            <div>Componente</div>
+            <div>Requisito Recomendado</div>
+            <div>Propósito</div>
+          </div>
+          <div class="grid grid-cols-3 px-6 py-3 text-slate-300">
+            <div class="flex items-center gap-1.5 font-semibold text-white">
+              <i data-lucide="monitor" class="w-3.5 h-3.5 text-forge-cyan"></i> Sistema Operativo
+            </div>
+            <div>Windows 10/11, macOS 12+, Linux x64</div>
+            <div class="text-slate-400">Ejecución de la app nativa</div>
+          </div>
+          <div class="grid grid-cols-3 px-6 py-3 text-slate-300">
+            <div class="flex items-center gap-1.5 font-semibold text-white">
+              <i data-lucide="code" class="w-3.5 h-3.5 text-forge-emerald"></i> Node.js & npm
+            </div>
+            <div>Node 18.x LTS o 20.x LTS</div>
+            <div class="text-slate-400">Instalación local del stack generado</div>
+          </div>
+          <div class="grid grid-cols-3 px-6 py-3 text-slate-300">
+            <div class="flex items-center gap-1.5 font-semibold text-white">
+              <i data-lucide="git-branch" class="w-3.5 h-3.5 text-forge-amber"></i> Git CLI
+            </div>
+            <div>Git 2.30+ instalado en PATH</div>
+            <div class="text-slate-400">Inicialización y commits de repositorios</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       8. FAQ TÉCNICO & OBJECIONES
+       ========================================== -->
+  <section id="faq" class="py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center mb-16">
+      <span class="text-xs font-mono text-forge-cyan uppercase tracking-widest">FAQ</span>
+      <h2 class="text-3xl font-extrabold text-white mt-2">Dudas técnicas resueltas</h2>
+      <p class="text-slate-400 text-sm mt-2">Todo lo que necesitas saber antes de empezar a usar Stakio.</p>
+    </div>
+
+    <!-- Accordion Group -->
+    <div class="space-y-4">
+      
+      <!-- FAQ 1 -->
+      <div class="rounded-xl bg-forge-card border border-forge-border overflow-hidden">
+        <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between text-white font-semibold text-sm sm:text-base hover:bg-forge-elevated transition-colors">
+          <span>¿Es realmente 100% gratis y Open Source para uso comercial?</span>
+          <i id="faq-icon-1" data-lucide="chevron-down" class="w-5 h-5 text-forge-cyan transition-transform"></i>
+        </button>
+        <div id="faq-body-1" class="px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-forge-border/40 pt-3">
+          Sí. Todo el código fuente está disponible públicamente en GitHub bajo la licencia permisiva <strong class="text-white">MIT</strong>. Puedes usarlo para proyectos personales, de clientes, startups o empresas sin ninguna restricción ni costo.
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="rounded-xl bg-forge-card border border-forge-border overflow-hidden">
+        <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between text-white font-semibold text-sm sm:text-base hover:bg-forge-elevated transition-colors">
+          <span>¿Por qué usar Stakio en lugar de comandos individuales como create-vite?</span>
+          <i id="faq-icon-2" data-lucide="chevron-down" class="w-5 h-5 text-forge-cyan transition-transform"></i>
+        </button>
+        <div id="faq-body-2" class="hidden px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-forge-border/40 pt-3">
+          Los generadores individuales solo resuelven una parte aislada (solo frontend o solo backend). Stakio unifica en una sola interfaz la conexión entre cliente, servidor API, base de datos relacional/NoSQL, ORM fuertemente tipado y librerías de npm, generando los archivos de configuración cruzada (<code class="text-forge-cyan font-mono">.env</code>, <code class="text-forge-cyan font-mono">tsconfig</code>, schemas de Prisma y scripts de ejecución paralela) en un solo flujo orquestado.
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="rounded-xl bg-forge-card border border-forge-border overflow-hidden">
+        <button onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between text-white font-semibold text-sm sm:text-base hover:bg-forge-elevated transition-colors">
+          <span>¿Qué pasará cuando se lance la extensión para Visual Studio Code?</span>
+          <i id="faq-icon-3" data-lucide="chevron-down" class="w-5 h-5 text-forge-cyan transition-transform"></i>
+        </button>
+        <div id="faq-body-3" class="hidden px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-forge-border/40 pt-3">
+          La extensión de VS Code permitirá abrir este mismo lienzo de composición directamente desde tu editor, inspeccionar paquetes npm y agregar nuevas capas arquitectónicas a proyectos existentes sin salir de tu entorno de desarrollo.
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="rounded-xl bg-forge-card border border-forge-border overflow-hidden">
+        <button onclick="toggleFaq(4)" class="w-full px-6 py-4 text-left flex items-center justify-between text-white font-semibold text-sm sm:text-base hover:bg-forge-elevated transition-colors">
+          <span>¿Cómo reportar bugs o contribuir con nuevas plantillas de frameworks?</span>
+          <i id="faq-icon-4" data-lucide="chevron-down" class="w-5 h-5 text-forge-cyan transition-transform"></i>
+        </button>
+        <div id="faq-body-4" class="hidden px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-forge-border/40 pt-3">
+          Puedes abrir un <em class="text-slate-200">Issue</em> o enviar un <em class="text-slate-200">Pull Request</em> en el repositorio oficial de GitHub. Toda la estructura de plantillas y presets está modularizada en archivos JSON y generadores de Python fáciles de extender.
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================================
+       9. FINAL CALL TO ACTION (BJ Fogg Prompt & Urgency)
+       ========================================== -->
+  <section class="py-20 border-t border-forge-border bg-gradient-to-b from-forge-bg to-[#070D17] relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <div class="w-12 h-12 rounded-2xl bg-forge-card border border-forge-cyan flex items-center justify-center mx-auto mb-6 shadow-glow-cyan">
+        <i data-lucide="hammer" class="w-6 h-6 text-forge-cyan"></i>
+      </div>
+
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+        ¿Listo para forjar tu próximo proyecto?
+      </h2>
+      
+      <p class="text-slate-400 text-base sm:text-lg mb-8 max-w-2xl mx-auto">
+        Descarga Stakio gratis hoy mismo y ahorra horas de configuración en cada nuevo repositorio.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#download" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-forge-primary hover:bg-forge-primaryHover text-white font-bold text-base shadow-glow-blue transition-all">
+          <i data-lucide="download" class="w-5 h-5"></i>
+          <span>Descargar Stakio v1.0</span>
+        </a>
+        <a href="https://github.com/stakio-app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-forge-card hover:bg-forge-elevated border border-forge-border text-slate-300 font-medium text-base transition-all">
+          <i data-lucide="github" class="w-5 h-5"></i>
+          <span>Ver Releases en GitHub</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       10. FOOTER
+       ========================================== -->
+  <footer class="border-t border-forge-border bg-forge-bg py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <!-- Brand & Copy -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-forge-card border border-forge-border flex items-center justify-center shadow-glow-cyan">
+          <img src="../Logo/Logo.png" alt="Logo" class="w-5 h-5 object-contain" onerror="this.src='https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/layers.svg'"/>
+        </div>
+        <div>
+          <span class="font-bold text-sm text-white">Stakio</span>
+          <p class="text-[11px] text-slate-500 font-mono">Software Architecture Forge · Open Source under MIT License.</p>
+        </div>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="flex items-center gap-6 text-xs text-slate-400 font-medium">
+        <a href="https://github.com/stakio-app" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Releases</a>
+        <a href="#seguridad" class="hover:text-white transition-colors">Seguridad</a>
+        <a href="https://github.com/stakio-app" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Documentación</a>
+        <a href="https://github.com/stakio-app" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Licencia MIT</a>
+      </div>
+
+      <!-- GitHub Link Badge -->
+      <a href="https://github.com/stakio-app" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-mono text-forge-cyan hover:text-white transition-colors">
+        <i data-lucide="github" class="w-4 h-4"></i>
+        <span>github.com/stakio-app</span>
+      </a>
+
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       INTERACTIVE JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 1. OS Detection for Hero Download Button
+    (function detectOS() {
+      const userAgent = window.navigator.userAgent.toLowerCase();
+      const downloadText = document.getElementById('osDownloadText');
+      if (!downloadText) return;
+
+      if (userAgent.includes('mac')) {
+        downloadText.innerText = 'Descargar Stakio para macOS (.dmg)';
+      } else if (userAgent.includes('linux')) {
+        downloadText.innerText = 'Descargar Stakio para Linux (.AppImage)';
+      } else {
+        downloadText.innerText = 'Descargar Stakio para Windows (.exe)';
+      }
+    })();
+
+    // 2. Dropdown toggle for OS downloads
+    const dropdownToggle = document.getElementById('osDropdownToggle');
+    const dropdownMenu = document.getElementById('osDropdownMenu');
+    if (dropdownToggle && dropdownMenu) {
+      dropdownToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => {
+        dropdownMenu.classList.add('hidden');
+      });
+    }
+
+    // 3. Interactive Mockup State & Rendering
+    let currentFE = 'react';
+    let currentBE = 'express';
+    let currentDB = 'prisma';
+    let extraPkgs = { zod: true, axios: true, tailwind: true };
+
+    function setFrontend(fe) {
+      currentFE = fe;
+      document.getElementById('btn-fe-react').className = fe === 'react' 
+        ? 'px-3 py-2 rounded-lg bg-forge-elevated border border-forge-cyan text-xs font-medium text-white flex items-center gap-1.5 transition-all'
+        : 'px-3 py-2 rounded-lg bg-forge-card border border-forge-border text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 transition-all';
+      document.getElementById('btn-fe-next').className = fe === 'next'
+        ? 'px-3 py-2 rounded-lg bg-forge-elevated border border-forge-cyan text-xs font-medium text-white flex items-center gap-1.5 transition-all'
+        : 'px-3 py-2 rounded-lg bg-forge-card border border-forge-border text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 transition-all';
+      renderJson();
+    }
+
+    function setBackend(be) {
+      currentBE = be;
+      document.getElementById('btn-be-express').className = be === 'express'
+        ? 'px-3 py-2 rounded-lg bg-forge-elevated border border-forge-emerald text-xs font-medium text-white flex items-center gap-1.5 transition-all'
+        : 'px-3 py-2 rounded-lg bg-forge-card border border-forge-border text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 transition-all';
+      document.getElementById('btn-be-fastify').className = be === 'fastify'
+        ? 'px-3 py-2 rounded-lg bg-forge-elevated border border-forge-emerald text-xs font-medium text-white flex items-center gap-1.5 transition-all'
+        : 'px-3 py-2 rounded-lg bg-forge-card border border-forge-border text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 transition-all';
+      renderJson();
+    }
+
+    function setDb(db) {
+      currentDB = db;
+      document.getElementById('btn-db-prisma').className = db === 'prisma'
+        ? 'px-3 py-2 rounded-lg bg-forge-elevated border border-forge-amber text-xs font-medium text-white flex items-center gap-1.5 transition-all'
+        : 'px-3 py-2 rounded-lg bg-forge-card border border-forge-border text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 transition-all';
+      document.getElementById('btn-db-drizzle').className = db === 'drizzle'
+        ? 'px-3 py-2 rounded-lg bg-forge-elevated border border-forge-amber text-xs font-medium text-white flex items-center gap-1.5 transition-all'
+        : 'px-3 py-2 rounded-lg bg-forge-card border border-forge-border text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 transition-all';
+      renderJson();
+    }
+
+    function togglePkg(pkg) {
+      extraPkgs[pkg] = !extraPkgs[pkg];
+      const chip = document.getElementById('chip-' + pkg);
+      if (extraPkgs[pkg]) {
+        chip.className = 'px-2.5 py-1 rounded-md text-xs font-mono bg-blue-950/80 border border-blue-600 text-cyan-300';
+      } else {
+        chip.className = 'px-2.5 py-1 rounded-md text-xs font-mono bg-forge-card border border-forge-border text-slate-500';
+      }
+      renderJson();
+    }
+
+    function renderJson() {
+      let deps = {};
+      let devDeps = {};
+
+      if (currentFE === 'react') {
+        deps["react"] = "^18.3.1";
+        deps["react-dom"] = "^18.3.1";
+        devDeps["vite"] = "^5.4.0";
+      } else {
+        deps["next"] = "^14.2.5";
+        deps["react"] = "^18.3.1";
+      }
+
+      if (currentBE === 'express') {
+        deps["express"] = "^4.19.2";
+        deps["cors"] = "^2.8.5";
+      } else {
+        deps["fastify"] = "^4.28.1";
+      }
+
+      if (currentDB === 'prisma') {
+        deps["@prisma/client"] = "^5.17.0";
+        devDeps["prisma"] = "^5.17.0";
+      } else {
+        deps["drizzle-orm"] = "^0.32.0";
+        deps["postgres"] = "^3.4.4";
+      }
+
+      if (extraPkgs.zod) deps["zod"] = "^3.23.8";
+      if (extraPkgs.axios) deps["axios"] = "^1.7.2";
+      if (extraPkgs.tailwind) devDeps["tailwindcss"] = "^3.4.7";
+
+      const devScript = currentFE === 'next' ? 'next dev' : (currentBE === 'express' ? 'ts-node-dev src/server.ts' : 'fastify start');
+
+      let jsonHTML = `{\n  <span class="text-purple-400">"name"</span>: <span class="text-emerald-400">"mi-fullstack-app"</span>,\n  <span class="text-purple-400">"version"</span>: <span class="text-emerald-400">"0.1.0"</span>,\n  <span class="text-purple-400">"scripts"</span>: {\n    <span class="text-purple-400">"dev"</span>: <span class="text-emerald-400">"${devScript}"</span>,\n    <span class="text-purple-400">"build"</span>: <span class="text-emerald-400">"tsc"</span>\n  },\n  <span class="text-purple-400">"dependencies"</span>: {\n`;
+
+      const depKeys = Object.keys(deps);
+      depKeys.forEach((k, idx) => {
+        const comma = idx < depKeys.length - 1 ? ',' : '';
+        jsonHTML += `    <span class="text-purple-400">"${k}"</span>: <span class="text-emerald-400">"${deps[k]}"</span>${comma}\n`;
+      });
+      jsonHTML += `  }`;
+
+      const devKeys = Object.keys(devDeps);
+      if (devKeys.length > 0) {
+        jsonHTML += `,\n  <span class="text-purple-400">"devDependencies"</span>: {\n`;
+        devKeys.forEach((k, idx) => {
+          const comma = idx < devKeys.length - 1 ? ',' : '';
+          jsonHTML += `    <span class="text-purple-400">"${k}"</span>: <span class="text-emerald-400">"${devDeps[k]}"</span>${comma}\n`;
+        });
+        jsonHTML += `  }`;
+      }
+
+      jsonHTML += `\n}`;
+      document.getElementById('jsonPreview').innerHTML = jsonHTML;
+    }
+
+    // 4. FAQ Accordion Toggle
+    function toggleFaq(id) {
+      const body = document.getElementById('faq-body-' + id);
+      const icon = document.getElementById('faq-icon-' + id);
+      if (body) {
+        const isHidden = body.classList.contains('hidden');
+        if (isHidden) {
+          body.classList.remove('hidden');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        } else {
+          body.classList.add('hidden');
+          if (icon) icon.style.transform = 'rotate(0deg)';
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
